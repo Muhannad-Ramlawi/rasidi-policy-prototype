@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رصيدي: نموذج تصوري لصرف الدعم النقدي رقميًا</title>
+<meta name="claude:search" content="نموذج تصوري تعليمي لتطبيق يصرف الدعم النقدي إلى حساب رقمي باسم الأسرة، مع جزء مخصص للغذاء وجزء حر للتحويل والادخار والسحب. يجرب الزائر شاشة هاتف تفاعلية ببيانات توضيحية ويرى لوحة متابعة لمؤشرات تجربة افتراضية. صفحة عربية من اليمين إلى اليسار بألوان خضراء داكنة وذهبية، تشبه صفحة تعريف بتطبيق محفظة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1716);--ink:light-dark(#1b2a2e,#e7f1ee);--muted:light-dark(#5b7c82,#9bb7b1);
+--deep:light-dark(#0b4f4a,#0f3d39);--green:#1fa37a;--gold:#e0a82e;--tint:light-dark(#eaf4f1,#13302c);
+--line:light-dark(#d5e3df,#244640);--card:light-dark(#ffffff,#10221f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Cairo,"Segoe UI",Tahoma,Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.notice{background:var(--gold);color:#1b2a2e;font-size:14px;font-weight:600;text-align:center;padding:8px 16px}
+header{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px}
+.logo i{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--green);font-style:normal;font-size:18px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600;font-size:15px}
+nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.12);outline:none}
+.hero{background:var(--deep);color:#fff;padding:40px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.15;margin:0 0 16px}
+.hero p{font-size:18px;color:#cfe8e0;margin:0 0 20px;max-width:60ch}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:24px}
+.facts b{display:block;font-size:30px;color:var(--gold);line-height:1.2}
+.facts span{font-size:14px;color:#cfe8e0}
+.src{font-size:13px;color:#a9cfc4;margin-top:10px}
+/* phone */
+.phone{justify-self:center;width:min(360px,100%);background:#0a1f1d;border-radius:36px;padding:12px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.screen{background:#f4f8f7;color:#1b2a2e;border-radius:26px;overflow:hidden;min-height:620px;display:flex;flex-direction:column}
+.bar{background:var(--green);color:#fff;padding:16px 18px 18px}
+.bar small{opacity:.9}
+.who{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.who button{border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:20px;padding:6px 12px;font:600 14px Cairo,sans-serif;min-height:36px;cursor:pointer}
+.who button[aria-pressed=true]{background:#fff;color:#0b4f4a}
+.total{font-size:34px;font-weight:800;margin-top:10px;line-height:1.2}
+.split{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:14px}
+.pot{background:#fff;border-radius:14px;padding:10px;text-align:center;border:1px solid #d5e3df}
+.pot b{display:block;font-size:20px;color:#0b4f4a}
+.pot span{font-size:12px;color:#5b7c82}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 14px}
+.acts button{background:#fff;border:1px solid #d5e3df;border-radius:14px;padding:10px;font:700 15px Cairo,sans-serif;color:#0b4f4a;min-height:56px;cursor:pointer;display:flex;align-items:center;gap:8px;justify-content:center}
+.acts button:hover,.acts button:focus-visible{border-color:var(--green);outline:2px solid var(--green);outline-offset:1px}
+.acts button:disabled{opacity:.45;cursor:not-allowed}
+.acts svg{width:22px;height:22px;flex:none}
+.msg{margin:10px 14px 0;font-size:14px;min-height:22px;color:#0b4f4a;font-weight:600}
+.tx{list-style:none;margin:8px 14px 14px;padding:0;flex:1}
+.tx li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #e1ebe8;font-size:14px}
+.tx li span:last-child{font-weight:700;direction:ltr}
+.tx .in{color:#1fa37a}.tx .out{color:#c8553d}
+.reset{background:none;border:0;color:#5b7c82;font:600 13px Cairo,sans-serif;padding:0 14px 14px;cursor:pointer;text-align:start;min-height:32px}
+.demo-note{font-size:13px;color:#a9cfc4;text-align:center;margin-top:10px}
+section{padding:64px 0}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.2;margin:0 0 10px;color:var(--ink)}
+.lead{color:var(--muted);font-size:18px;margin:0 0 28px;max-width:70ch}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.step{background:var(--tint);border-radius:18px;padding:22px}
+.step i{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--green);color:#fff;font:800 20px Cairo,sans-serif;font-style:normal;margin-bottom:10px}
+.step:nth-child(4) i{background:var(--gold);color:#1b2a2e}
+.step h3{margin:0 0 6px;font-size:19px}
+.step p{margin:0;color:var(--muted)}
+.dash{background:var(--tint)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.kpi{background:var(--card);border-radius:18px;padding:20px;border:1px solid var(--line)}
+.kpi b{font-size:40px;line-height:1.1;color:var(--green);display:block}
+.kpi.key{background:var(--deep);color:#fff;border-color:var(--deep)}.kpi.key b{color:var(--gold)}
+.kpi h3{margin:6px 0 10px;font-size:16px}
+.track{height:10px;border-radius:6px;background:light-dark(#dde9e5,#244640);position:relative;overflow:hidden}
+.track span{position:absolute;inset-block:0;inset-inline-start:0;background:var(--green);border-radius:6px}
+.kpi.key .track{background:rgba(255,255,255,.2)}.kpi.key .track span{background:var(--gold)}
+.kpi small{display:block;margin-top:8px;color:var(--muted);font-size:13px}.kpi.key small{color:#cfe8e0}
+.chart{margin-top:28px;background:var(--card);border-radius:18px;padding:22px;border:1px solid var(--line)}
+.chart h3{margin:0 0 4px;font-size:20px}
+.bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;align-items:end;height:220px;margin-top:18px;position:relative}
+.bars div{background:var(--green);border-radius:6px 6px 0 0;position:relative}
+.bars div em{position:absolute;top:-22px;inset-inline:0;text-align:center;font-style:normal;font-size:12px;color:var(--muted)}
+.target{position:absolute;inset-inline:0;border-top:2px dashed var(--gold)}
+.target span{position:absolute;top:-24px;inset-inline-start:0;font-size:13px;font-weight:700;color:var(--gold)}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;font-size:12px;color:var(--muted);text-align:center;margin-top:6px}
+.sample{font-size:13px;color:var(--muted);margin-top:12px}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{background:var(--tint);border-radius:20px;padding:6px 14px;font-size:14px;font-weight:600}
+.box{background:var(--deep);color:#fff;border-radius:18px;padding:24px}
+.box h3{margin:0 0 8px;color:var(--gold)}
+.box p{margin:0 0 10px;color:#cfe8e0}
+footer{background:var(--deep);color:#cfe8e0;padding:28px 0;font-size:14px}
+footer p{margin:4px 0}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.sheet.open{display:flex}
+.sheet .in{background:#fff;color:#1b2a2e;border-radius:20px;padding:20px;width:min(360px,100%)}
+.sheet h3{margin:0 0 10px}
+.sheet label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+.sheet select,.sheet input{width:100%;font:16px Cairo,sans-serif;padding:10px;border-radius:10px;border:1px solid #c5d6d1;min-height:44px}
+.sheet .row{display:flex;gap:8px;margin-top:16px}
+.sheet .row button{flex:1;min-height:44px;border-radius:12px;border:0;font:700 15px Cairo,sans-serif;cursor:pointer}
+.ok{background:#1fa37a;color:#fff}.no{background:#eaf4f1;color:#0b4f4a}
+.qr{display:grid;place-items:center;margin:8px 0}
+@media(max-width:900px){.hero .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.steps,.kpis{grid-template-columns:minmax(0,1fr)}nav{display:none}.bars{gap:3px}.months{gap:3px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="notice">نموذج تصوري تعليمي ضمن ورقة سياسات، وليس خدمة حقيقية ولا يتبع أي جهة حكومية. كل الأسماء والأرقام في التجربة توضيحية.</div>
+<header><div class="wrap">
+  <div class="logo"><i>ر</i> رصيدي</div>
+  <nav aria-label="أقسام الصفحة"><a href="#how">كيف يعمل</a><a href="#demo">جرّب التطبيق</a><a href="#dashboard">لوحة المتابعة</a><a href="#about">عن الفكرة</a></nav>
+</div></header>
+
+<div class="hero" id="demo"><div class="wrap">
+  <div>
+    <h1>الدعم يصل إلى حساب الأسرة، وتصرفه أينما تشاء</h1>
+    <p>فكرة لصرف الدعم النقدي التمويني في حساب رقمي باسم المستفيد: جزء مخصص للغذاء يُدفع عند أي بقال برمز QR، وجزء حر للتحويل والادخار والسحب.</p>
+    <p>جرّب الشاشة المجاورة: اختر أسرة توضيحية، وادفع للبقال، وحوّل، وادّخر.</p>
+    <div class="facts">
+      <div><b>24 مليون</b><span>أسرة في منظومة التموين</span></div>
+      <div><b>67 مليون</b><span>محفظة إلكترونية في مصر</span></div>
+      <div><b>71.4%</b><span>نسبة الشمول المالي للمرأة</span></div>
+    </div>
+    <div class="src">المصادر: وزارة التموين (نوفمبر 2026)، البنك المركزي المصري (2025 وسبتمبر 2026).</div>
+  </div>
+  <div>
+    <div class="phone" aria-label="شاشة تطبيق توضيحية">
+      <div class="screen">
+        <div class="bar">
+          <small>الأسرة التوضيحية</small>
+          <div class="who" id="who" role="group" aria-label="اختيار أسرة توضيحية"></div>
+          <div class="total" id="total"></div>
+          <small id="sub"></small>
+        </div>
+        <div class="split">
+          <div class="pot"><b id="food"></b><span>رصيد الغذاء</span></div>
+          <div class="pot"><b id="free"></b><span>رصيد حر</span></div>
+          <div class="pot"><b id="save"></b><span>مدخرات</span></div>
+        </div>
+        <div class="acts">
+          <button id="aPay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v7M14 20h3"/></svg>ادفع للبقال</button>
+          <button id="aSend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h14M13 6l6 6-6 6"/></svg>حوّل لفرد</button>
+          <button id="aSave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 10a7 6 0 0 1 14 0v5H5z"/><path d="M9 19h6"/></svg>ادّخر</button>
+          <button id="aCash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg>اسحب نقدًا</button>
+        </div>
+        <div class="msg" id="msg" role="status"></div>
+        <ul class="tx" id="tx" aria-label="آخر العمليات"></ul>
+        <button class="reset" id="reset">إعادة التجربة من البداية</button>
+      </div>
+    </div>
+    <div class="demo-note">بيانات توضيحية فقط، لا تُدخل أي بيانات حقيقية</div>
+  </div>
+</div></div>
+
+<section id="how"><div class="wrap">
+  <h2>كيف يعمل في أربع خطوات</h2>
+  <p class="lead">يُبنى المقترح على البنية القائمة للمدفوعات الرقمية في مصر، دون نظام دفع جديد موازٍ.</p>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="dash" id="dashboard"><div class="wrap">
+  <h2>لوحة متابعة التجربة</h2>
+  <p class="lead">هكذا يمكن أن تتابع اللجنة التوجيهية تجربة البحيرة شهريًا. الأرقام هنا افتراضية لعرض الفكرة، والمستهدفات من ورقة السياسات.</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="chart">
+    <h3>نسبة الأسر التي تستخدم حسابها خارج الدعم</h3>
+    <div class="lead" style="margin:0;font-size:15px">المؤشر الأهم: المستهدف 40% بنهاية الشهر 12</div>
+    <div class="bars" id="bars"></div>
+    <div class="months" id="months"></div>
+    <div class="sample">بيانات افتراضية للعرض فقط.</div>
+  </div>
+</div></section>
+
+<section class="about" id="about"><div class="wrap">
+  <div>
+    <h2>عن الفكرة</h2>
+    <p class="lead">تبدأ مصر التحول من الدعم التمويني العيني إلى الدعم النقدي بتجربة في محافظة البحيرة. تقترح ورقة السياسات أن يُصرف هذا الدعم إلى حساب رقمي قابل للتشغيل البيني، فيصبح الدعم بداية علاقة الأسرة بالمنظومة المالية.</p>
+    <p>من بين أربعة بدائل قُيّمت بخمسة معايير، حصل هذا البديل على أعلى تقييم (3.90 من 5)، بتكلفة تقديرية لمرة واحدة بين 50 و70 مليون جنيه في المحافظة.</p>
+    <div class="chips"><span>رؤية مصر 2030</span><span>منتدى مصر 2026</span><span>الغاية 5.أ</span><span>الغاية 8.10</span><span>الغاية 1.3</span><span>البرنامج الوطني للتحول الاقتصادي</span></div>
+  </div>
+  <div class="box">
+    <h3>ما الذي يقدمه هذا النموذج؟</h3>
+    <p>شاشة مستفيد توضح تقسيم الرصيد واستخدامه، ولوحة متابعة توضح كيف تُقاس النتائج.</p>
+    <p>لا يتصل بأي نظام حقيقي، ولا يحفظ أي بيانات، ولا يمثل أي جهة.</p>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p>فكرة ورقة سياسات من إعداد ياسمين اشرف ضياء الدين البيومي، برنامج تطوير المهارات التقنية والتحليلية للمكاتب الفنية، الدفعة الثانية.</p>
+  <p>«رصيدي» اسم افتراضي لنموذج تعليمي، ولا يرتبط بأي جهة أو علامة تجارية.</p>
+</div></footer>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sTitle">
+  <div class="in">
+    <h3 id="sTitle"></h3>
+    <div id="sBody"></div>
+    <label for="amt">المبلغ بالجنيه</label>
+    <input id="amt" type="number" inputmode="numeric" min="1" step="1">
+    <div class="row"><button class="ok" id="sOk">تأكيد</button><button class="no" id="sNo">إلغاء</button></div>
+  </div>
+</div>
+
+<script>
+{
+const $ = (i) => document.getElementById(i);
+const fmt = (n) => n.toLocaleString('ar-EG') + ' ج';
+const families = [
+  { id: 'f1', name: 'أسرة أم سلمى', size: 4 },
+  { id: 'f2', name: 'أسرة عم رضا', size: 2 },
+  { id: 'f3', name: 'أسرة أم يوسف', size: 6 },
+];
+const shops = ['بقالة الأمل', 'سوبر ماركت النور', 'منفذ جمعيتي بالقرية'];
+const people = ['الابنة الكبرى', 'الجدة', 'الزوج'];
+// subsidy: 50 per person up to 4, 25 each after; 70% food, 30% free (illustrative)
+const subsidy = (n) => Math.min(n, 4) * 50 + Math.max(n - 4, 0) * 25;
+let st;
+function fresh(id) {
+  const f = families.find((x) => x.id === id) || families[0];
+  const t = subsidy(f.size), food = Math.round(t * 0.7);
+  return { id: f.id, food, free: t - food, save: 0, tx: [{ t: 'إيداع دعم شهر يناير', v: t, k: 'in' }] };
+}
+function draw() {
+  const f = families.find((x) => x.id === st.id);
+  $('who').innerHTML = families.map((x) => `<button data-id="${x.id}" aria-pressed="${x.id === st.id}">${x.name}</button>`).join('');
+  $('total').textContent = fmt(st.food + st.free + st.save);
+  $('sub').textContent = `${f.size} أفراد على البطاقة، دعم شهري ${fmt(subsidy(f.size))}`;
+  $('food').textContent = fmt(st.food);
+  $('free').textContent = fmt(st.free);
+  $('save').textContent = fmt(st.save);
+  $('aPay').disabled = st.food + st.free <= 0;
+  $('aSend').disabled = $('aSave').disabled = $('aCash').disabled = st.free <= 0;
+  $('tx').innerHTML = st.tx.slice().reverse().slice(0, 5).map((r) => `<li><span>${r.t}</span><span class="${r.k}">${r.k === 'in' ? '+' : '-'}${r.v}</span></li>`).join('');
+  try { localStorage.setItem('rasidi-demo', JSON.stringify(st)); } catch (e) {}
+  window.claude?.hot?.snapshot?.(() => st);
+}
+let mode = null;
+const titles = { pay: 'الدفع للبقال برمز QR', send: 'تحويل لفرد من الأسرة', save: 'نقل إلى المدخرات', cash: 'سحب نقدي من الرصيد الحر' };
+function open(m) {
+  mode = m;
+  $('sTitle').textContent = titles[m];
+  let body = '';
+  if (m === 'pay') body = `<div class="qr"><svg width="96" height="96" viewBox="0 0 21 21" aria-hidden="true">${qr()}</svg></div><label for="pick">المنفذ</label><select id="pick">${shops.map((s) => `<option>${s}</option>`).join('')}</select><p style="font-size:13px;color:#5b7c82;margin:8px 0 0">يُخصم أولًا من رصيد الغذاء، ثم من الرصيد الحر.</p>`;
+  if (m === 'send') body = `<label for="pick">إلى</label><select id="pick">${people.map((s) => `<option>${s}</option>`).join('')}</select>`;
+  if (m !== 'pay' && m !== 'send') body = `<p style="margin:0;color:#5b7c82">من الرصيد الحر: ${fmt(st.free)}</p>`;
+  $('sBody').innerHTML = body;
+  $('amt').value = m === 'pay' ? Math.min(60, st.food + st.free) : Math.min(20, st.free);
+  $('sheet').classList.add('open');
+  $('amt').focus();
+}
+function close() { $('sheet').classList.remove('open'); mode = null; }
+function qr() {
+  let s = '', seed = 7;
+  for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) {
+    const corner = (x < 7 && y < 7) || (x > 13 && y < 7) || (x < 7 && y > 13);
+    let on;
+    if (corner) { const cx = x % 14, cy = y % 14; const a = Math.max(Math.abs(cx - 3), Math.abs(cy - 3)); on = a !== 2; }
+    else { seed = (seed * 9301 + 49297) % 233280; on = seed / 233280 > 0.5; }
+    if (on) s += `<rect x="${x}" y="${y}" width="1" height="1" fill="#0b4f4a"/>`;
+  }
+  return s;
+}
+function confirmIt() {
+  const v = Math.floor(Number($('amt').value));
+  const pick = $('pick')?.value;
+  if (!v || v < 1) { $('msg').textContent = 'اكتب مبلغًا صحيحًا.'; return; }
+  if (mode === 'pay') {
+    if (v > st.food + st.free) { $('msg').textContent = 'المبلغ أكبر من الرصيد المتاح للشراء.'; return close(); }
+    const fromFood = Math.min(v, st.food); st.food -= fromFood; st.free -= v - fromFood;
+    st.tx.push({ t: `شراء من ${pick}`, v, k: 'out' });
+    $('msg').textContent = `تم الدفع لـ ${pick}، منها ${fmt(fromFood)} من رصيد الغذاء.`;
+  } else {
+    if (v > st.free) { $('msg').textContent = 'المبلغ أكبر من الرصيد الحر.'; return close(); }
+    st.free -= v;
+    if (mode === 'save') { st.save += v; st.tx.push({ t: 'نقل إلى المدخرات', v, k: 'out' }); $('msg').textContent = 'أُضيف المبلغ إلى المدخرات.'; }
+    if (mode === 'send') { st.tx.push({ t: `تحويل إلى ${pick}`, v, k: 'out' }); $('msg').textContent = `تم التحويل إلى ${pick} عبر شبكة المدفوعات اللحظية.`; }
+    if (mode === 'cash') { st.tx.push({ t: 'سحب نقدي من وكيل', v, k: 'out' }); $('msg').textContent = 'تم تسجيل سحب نقدي من الرصيد الحر.'; }
+  }
+  close(); draw();
+}
+$('who').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; st = fresh(b.dataset.id); $('msg').textContent = ''; draw(); });
+$('aPay').addEventListener('click', () => open('pay'));
+$('aSend').addEventListener('click', () => open('send'));
+$('aSave').addEventListener('click', () => open('save'));
+$('aCash').addEventListener('click', () => open('cash'));
+$('sOk').addEventListener('click', confirmIt);
+$('sNo').addEventListener('click', close);
+$('sheet').addEventListener('click', (e) => { if (e.target.id === 'sheet') close(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); if (e.key === 'Enter' && mode) confirmIt(); });
+$('reset').addEventListener('click', () => { st = fresh(st.id); $('msg').textContent = 'بدأت التجربة من جديد.'; draw(); });
+
+const steps = [
+  ['حساب باسم الأسرة', 'يُفتح بالرقم القومي فقط، محفظة على الهاتف أو بطاقة ميزة لمن لا يملك هاتفًا ذكيًا.'],
+  ['إيداع شهري', 'تحوّل الدولة قيمة الدعم مباشرة إلى الحساب، مع سجل رقمي لكل جنيه.'],
+  ['جزء للغذاء وجزء حر', 'رصيد الغذاء يُصرف عند البقالين المسجلين، والباقي للتحويل والادخار والسحب.'],
+  ['قبول في كل المنافذ', 'كل منفذ صرف يقبل الدفع برمز QR مرتبط بشبكة المدفوعات اللحظية.'],
+];
+$('steps').innerHTML = steps.map((s, i) => `<div class="step"><i>${(i + 1).toLocaleString('ar-EG')}</i><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+
+const kpis = [
+  ['92%', 'الأسر التي لديها حساب دعم نشط', 92, 95, 'المستهدف 95% بنهاية الشهر 6'],
+  ['86%', 'المنافذ التي تقبل الدفع برمز QR', 86, 100, 'المستهدف 100% بنهاية الشهر 4'],
+  ['98.4%', 'الدعم المصروف في موعده بلا شكاوى', 98.4, 98, 'المستهدف 98%'],
+  ['31%', 'الأسر التي تستخدم حسابها خارج الدعم', 31, 40, 'المستهدف 40% بنهاية الشهر 12', true],
+  ['1.1 نقطة', 'تقلص فجوة الشمول المالي للمرأة', 55, 100, 'المستهدف نقطتان خلال 12 شهرًا'],
+  ['82%', 'المستفيدون الراضون عن سهولة الحصول على الدعم', 82, 80, 'المستهدف 80% على الأقل'],
+];
+$('kpis').innerHTML = kpis.map((k) => `<div class="kpi${k[5] ? ' key' : ''}"><b>${k[0]}</b><h3>${k[1]}</h3><div class="track"><span style="width:${Math.min(100, k[2] / k[3] * 100)}%"></span></div><small>${k[4]}</small></div>`).join('');
+
+const usage = [4, 8, 12, 15, 18, 21, 23, 25, 27, 29, 30, 31];
+$('bars').innerHTML = usage.map((v) => `<div style="height:${v / 50 * 100}%"><em>${v}%</em></div>`).join('') + `<div class="target" style="bottom:${40 / 50 * 100}%;background:none;border-radius:0"><span>المستهدف 40%</span></div>`;
+$('months').innerHTML = usage.map((_, i) => `<span>ش${i + 1}</span>`).join('');
+
+function start(saved) {
+  let s = saved && saved.id ? saved : null;
+  if (!s) { try { s = JSON.parse(localStorage.getItem('rasidi-demo')); } catch (e) {} }
+  st = s && s.id && families.some((f) => f.id === s.id) ? s : fresh('f1');
+  draw();
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
